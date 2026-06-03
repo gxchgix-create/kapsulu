@@ -1,0 +1,582 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+    <meta charset='UTF-8'/>
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no' name='viewport'/>
+    <title>Aşk Kapsülü 🤍</title>
+    <b:skin><![CDATA[
+        /* Blogger Altyapı Uyumluluğu */
+    ]]></b:skin>
+    <style>
+        /* ==========================================================================
+           1. ANA SİSTEM STİLLERİ (Burası Sabit - Değiştirme)
+           ========================================================================== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: &#39;-apple-system&#39;, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 50%, #ffb3c6 100%);
+            color: #4a1525;
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100vh; padding: 20px; transition: background 0.5s ease;
+            position: relative;
+        }
+
+        .cam-kutu {
+            width: 100%; max-width: 420px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 30px 20px; border-radius: 32px;
+            box-shadow: 0 20px 50px rgba(255, 75, 110, 0.12);
+            text-align: center; z-index: 10; position: relative;
+        }
+
+        .kalp-ikon { font-size: 3.2rem; margin-bottom: 15px; display: inline-block; animation: nabiz 1.5s infinite ease-in-out; }
+        .baslik { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; color: #4a1525; }
+        .alt-metin { font-size: 0.95rem; color: #7c3f58; margin-bottom: 25px; line-height: 1.5; }
+
+        .input-alan {
+            width: 100%; padding: 16px; border-radius: 16px; border: 1px solid rgba(255, 117, 143, 0.3);
+            background: rgba(255, 255, 255, 0.8); font-size: 1.2rem; text-align: center;
+            outline: none; margin-bottom: 15px; letter-spacing: 6px; color: #4a1525;
+        }
+
+        .buton {
+            width: 100%; padding: 15px; border-radius: 16px; border: none;
+            background: #ff477e; color: white; font-size: 1rem; font-weight: 600;
+            cursor: pointer; box-shadow: 0 6px 15px rgba(255, 71, 126, 0.25);
+        }
+
+        .oda-listesi { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+
+        .oda-butonu {
+            width: 100%; padding: 16px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.4); color: #4a1525; font-size: 0.95rem;
+            font-weight: 600; text-align: left; cursor: pointer; transition: all 0.25s ease;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .oda-butonu:hover { background: rgba(255, 255, 255, 0.9); border-color: #ff477e; }
+        .detayli-oda { display: none; }
+        .geri-butonu { background: none; border: none; color: #ff477e; font-weight: 600; font-size: 0.9rem; cursor: pointer; margin-bottom: 15px; text-align: left; width: 100%; }
+
+        /* Sabit Animasyonlar */
+        .cakar-mavi { background: linear-gradient(135deg, #ea86b6 0%, #fbd46d 100%) !important; }
+        .cakar-kirmizi { background: linear-gradient(135deg, #ff8b94 0%, #ffaaa6 100%) !important; }
+        .kalp { position: absolute; color: #ff758f; font-size: 24px; animation: ucus 3s linear infinite; pointer-events: none; z-index: 1; }
+        @keyframes ucus { 0% { transform: translateY(100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+        @keyframes nabiz { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+        .tost-mesaj { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.95); padding: 15px 20px; border-radius: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); font-size: 14px; font-weight: 600; text-align: center; max-width: 90%; width: 340px; z-index: 999; transition: top 0.4s ease; border: 1.5px solid #fff; }
+        .tost-mesaj.aktif { top: 30px; }
+
+        /* ==========================================================================
+           2. MEVCUT ODALARIN STİLLERİ (Oda 1 ve Oda 2)
+           ========================================================================== */
+        /* Oda 1: Acil Servis */
+        .vaka-karti { background: rgba(255, 248, 249, 0.8); border-left: 5px solid #ff6b81; padding: 18px; text-align: left; margin-bottom: 25px; border-radius: 12px; }
+        .vaka-karti p { margin-bottom: 10px; color: #5c303e; font-size: 14px; line-height: 1.5; }
+        .triyaj-secenekleri { display: flex; flex-direction: column; gap: 14px; }
+        .btn { padding: 14px; border: none; border-radius: 50px; font-size: 15px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; color: white; }
+        .btn-yesil { background-color: #a8e6cf; color: #2d5a27; }
+        .btn-sari { background-color: #ffd3b6; color: #6e4a1f; }
+        .btn-kirmizi { background-color: #ff8b94; color: #fff; font-size: 16px; }
+        .btn:hover { transform: scale(1.03); }
+
+        /* Oda 2: Rotalar */
+        .items-box { background: rgba(255, 255, 255, 0.4); border-radius: 15px; padding: 12px; min-height: 100px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .item { background: #fff0f3; border: 1px solid #ffb3c6; border-radius: 12px; padding: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; font-size: 0.85rem; color: #4a1525; text-align: center; }
+        .suitcase-area { background: rgba(255, 255, 255, 0.4); border-radius: 15px; padding: 12px; width: 100%; }
+        .suitcase { border: 2px dashed #ff477e; background-color: rgba(255, 255, 255, 0.2); border-radius: 16px; width: 100%; min-height: 140px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px; align-content: flex-start; position: relative; }
+        .suitcase::before { content: &quot;🧳 Dokunarak Valize Ekle&quot;; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #7c3f58; font-weight: 500; font-size: 0.85rem; pointer-events: none; text-align: center; width: 90%; }
+        .suitcase.has-items::before { opacity: 0; }
+        
+        /* ==========================================================================
+           [YENİ EKLEME ALANI]: GELECEK ODALARIN CSS/SCSS KODLARI
+           ========================================================================== */
+        /* Oda 3: Nabız Odası Özel Stilleri */
+        .monitor-container { text-align: center; width: 100%; }
+        .ekg-monitor {
+            position: relative; width: 100%; height: 180px;
+            background-color: #120c10; border: 3px solid rgba(255, 71, 126, 0.3);
+            border-radius: 18px; overflow: hidden; margin-bottom: 20px;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+        }
+        .grid-overlay {
+            position: absolute; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 20, 147, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 20, 147, 0.05) 1px, transparent 1px);
+            background-size: 15px 15px; z-index: 1;
+        }
+        .bpm-counter { position: absolute; top: 10px; right: 15px; text-align: right; z-index: 10; }
+        .bpm-label { font-size: 0.7rem; color: #ff69b4; display: block; margin-bottom: -3px; opacity: 0.8; font-weight: bold; }
+        .bpm-number { font-size: 1.8rem; font-weight: bold; color: #00ffff; text-shadow: 0 0 8px #00ffff; transition: color 0.3s ease, text-shadow 0.3s ease; }
+        .ekg-line {
+            position: absolute; top: 50%; left: 0; width: 100%; height: 50px; transform: translateY(-50%);
+            background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 100 30&#39; width=&#39;100&#39; height=&#39;30&#39;%3E%3Cpath d=&#39;M0,15 L30,15 L35,15 L38,5 L43,25 L46,12 L48,15 L52,15 C52,15 54,10 57,10 C60,10 62,15 62,15 C62,15 64,10 67,10 C70,10 72,15 72,15 L76,15 L78,22 L82,2 L85,15 L100,15&#39; fill=&#39;none&#39; stroke=&#39;%23ff1493&#39; stroke-width=&#39;1.5&#39; stroke-linecap=&#39;round&#39; stroke-linejoin=&#39;round&#39;/%3E%3C/svg%3E&quot;);
+            background-repeat: repeat-x; background-size: 120px 50px; filter: drop-shadow(0 0 5px #ff1493);
+            animation: moveEkg 1s infinite linear; z-index: 2;
+        }
+        @keyframes moveEkg { 0% { background-position-x: 0px; } 100% { background-position-x: -120px; } }
+        .heart-text { font-size: 1.1rem; color: #ff477e; margin-bottom: 25px; font-weight: bold; line-height: 1.4; }
+        .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+        .neon-button { padding: 14px; font-size: 0.95rem; font-weight: bold; cursor: pointer; background-color: rgba(255, 255, 255, 0.6); border-radius: 16px; transition: all 0.3s ease; width: 100%; }
+        .pulse-button { color: #ff1493; border: 2px solid #ff1493; }
+        .pulse-button:hover { background-color: #ff1493; color: #fff; }
+        .inject-button { color: #ff477e; border: 2px solid #ff477e; }
+        .inject-button:hover { background-color: #ff477e; color: #fff; }
+        .message-area { margin-top: 15px; font-size: 0.95rem; color: #d94156; font-weight: 600; min-height: 40px; transition: opacity 0.5s ease; line-height: 1.4; }
+        .hidden { display: none !important; }
+        
+        /* Oda 4: Kraliyet Fermanı Özel Stilleri */
+        .kingdom-container {
+            width: 100%;
+            perspective: 1000px;
+        }
+        .envelope-wrapper {
+            text-align: center;
+            transition: all 0.8s ease;
+        }
+        .envelope {
+            width: 260px;
+            height: 160px;
+            background-color: #f8f9fa;
+            margin: 0 auto;
+            border-radius: 16px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 2px solid rgba(255, 71, 126, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .wax-seal {
+            width: 75px;
+            height: 75px;
+            background: radial-gradient(#ff477e, #b5179e);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(212, 20, 61, 0.3);
+            border: 2px dashed #ffb703;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .wax-seal:hover {
+            transform: scale(1.08) rotate(5deg);
+            box-shadow: 0 0 15px #ffb703;
+        }
+        .seal-inner {
+            font-size: 1.6rem;
+        }
+        .seal-text {
+            font-size: 0.55rem;
+            color: #ffb703;
+            font-weight: bold;
+            margin-top: 2px;
+        }
+        .instruction {
+            color: #7c3f58;
+            margin-top: 15px;
+            font-style: italic;
+            font-size: 0.85rem;
+            animation: pulseText 1.5s infinite ease-in-out;
+        }
+        @keyframes pulseText {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        .scroll-letter {
+            width: 100%;
+            transform: translateY(30px) scale(0.95);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .scroll-letter.show {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        .parchment {
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 25px 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border-left: 6px solid #ff477e;
+            border-right: 6px solid #ff477e;
+        }
+        .royal-header {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: #ff477e;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .princess-title {
+            color: #4a1525;
+            text-align: center;
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            border-bottom: 1px double rgba(255, 71, 126, 0.3);
+            padding-bottom: 8px;
+        }
+        .letter-body p {
+            color: #4a1525;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        .royal-footer {
+            margin-top: 25px;
+            text-align: right;
+            color: #7c3f58;
+            font-style: italic;
+            font-size: 0.85rem;
+        }
+        .signature {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #ff477e;
+            margin-top: 3px;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <b:section id='main' showaddelement='false'/>
+    <div class='tost-mesaj' id='bildirim'/>
+
+    <!-- GİRİŞ EKRANI -->
+    <div class='cam-kutu' id='giris-ekrani'>
+        <div class='kalp-ikon'>&#10084;&#65039;</div>
+        <h1 class='baslik'>İki Kalp, Tek Kapsül</h1>
+        <p class='alt-metin'>Aramızdaki tüm mesafeleri sıfırlayacağımız o gizli dünyaya hoş geldin sevgilim... &#10024;</p>
+        <input class='input-alan' id='sifre' maxlength='6' placeholder='Bizim şifremiz...' type='password'/>
+        <button class='buton' onclick='gisiKontrol()'>Kapsülü Aç &#10024;</button>
+    </div>
+
+    <!-- ANA SALON (DASHBOARD) -->
+    <div class='cam-kutu' id='ana-salon' style='display: none;'>
+        <div class='kalp-ikon'>&#10024;</div>
+        <h1 class='baslik'>Bizim Dünyamız</h1>
+        <p class='alt-metin' id='romantik-karsilama'/>
+        
+        <div class='oda-listesi'>
+            <!-- Mevcut Odaların Butonları -->
+            <button class='oda-butonu' onclick='odaAc(&apos;acil-servis&apos;)'><span>🩺 Acil Servis: Kritik Vaka!</span> <span>&#10132;</span></button>
+            <button class='oda-butonu' onclick='odaAc(&apos;rota-odasi&apos;)'><span>&#9992;&#65039; Gelecek Rotalarımız</span> <span>&#10132;</span></button>
+            
+            <!-- &#10133; YENİ ODA BUTONLARINI BURAYA EKLEYECEĞİZ -->
+            <button class='oda-butonu' onclick='odaAc(&apos;oda-3-slot&apos;)'><span>💓 Nabız Kontrolü</span> <span>&#10132;</span></button>
+            <button class='oda-butonu' onclick='odaAc(&apos;oda-4-slot&apos;)'><span>👑 Kraliyet Fermanı</span> <span>&#10132;</span></button>
+        </div>
+    </div>
+
+    <!-- ODALARIN SAHNESİ -->
+    <div class='cam-kutu' id='oda-sahnesi' style='display: none;'>
+        <button class='geri-butonu' id='oda-geri-btn' onclick='anaSalonaDon()'>&#11013; Odadan Çık</button>
+        
+        <!-- ODA 1: ACİL SERVİS -->
+        <div class='detayli-oda' id='acil-servis'>
+            <div id='vaka-paneli'>
+                <div class='kalp-ikon' style='font-size: 3rem; margin-bottom:10px;'>🩺🚨</div>
+                <h1 class='baslik' style='color: #ff6b81;'>ACİL SERVİS: KRİTİK VAKA!</h1>
+                <div class='vaka-karti'>
+                    <p><strong>Semptomlar:</strong> Sürekli seni düşünme, sesini duymayınca ani halsizlik, kronik ve şiddetli özlem duygusu :) </p>
+                    <p><strong>Ön Tanı:</strong> Akut Kalp Çarpıntısı (Sana Karşı) :) </p>
+                </div>
+                <p style='margin-bottom: 18px; font-weight: 600; color: #7c3f58; font-size: 14px;'>Lütfen hastanın Triyaj Kodunu seçin:</p>
+                <div class='triyaj-secenekleri'>
+                    <button class='btn btn-yesil' onclick='kodSec(&apos;yesil&apos;)'>💚 Yeşil Kod (Hafif Vaka)</button>
+                    <button class='btn btn-sari' onclick='kodSec(&apos;sari&apos;)'>💛 Sarı Kod (Orta Vaka)</button>
+                    <button class='btn btn-kirmizi' onclick='kodSec(&apos;kirmizi&apos;)'>🚨 Kırmızı Kod (KRİTİK ACİL!)</button>
+                </div>
+            </div>
+            <div id='sonuc-ekrani' style='display: none; text-align: center;'>
+                <div class='kalp-ikon' style='animation: nabiz 1s infinite; font-size: 3.5rem;'>🚑&#10084;&#65039;</div>
+                <h2 class='baslik' style='color: #ff4d6d; margin-bottom: 15px; font-weight: 800;'>KIRMIZI KOD ONAYLANDI!</h2>
+                <p class='alt-metin'>Bu hastanın durumu gerçekten çok kritik! İlaçlar veya serumlar artık fayda etmiyor...</p>
+                <p style='background: #fff5f6; padding: 18px; border-radius: 16px; border: 2px dashed #ff8b94; color: #d94156; font-weight: 600; text-align: left;'>
+                    🌸 Kesin Tedavi Protokolü:<br/>
+                    <span style='font-weight: 500; font-size: 15px; color: #555; display: inline-block; margin-top: 5px;'>
+                        Acil olarak güzel gözlerini ve güzel gülüşünü görmem, huzur verici sesini duymam gerekiyor. Lütfen vakit kaybetmeden tedavi alanına (yanıma) intikal ediniz! 🥰 :)
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <!-- ODA 2: GELECEK ROTALARIMIZ -->
+        <div class='detayli-oda' id='rota-odasi'>
+            <h1 class='baslik' style='font-size: 1.4rem;'>Gelecek Rotalarımız &#9992;&#65039;</h1>
+            <p class='alt-metin' style='margin-bottom: 15px;'>Mesafeleri aşacağımız seyahatler için valizini hazırlamaya ne dersin?</p>
+            <div style='display: flex; gap: 10px; margin-bottom: 20px; justify-content: center;'>
+                <button class='route-btn' onclick='selectRoute(&apos;scotland&apos;, this)' style='background: rgba(255,255,255,0.6); border: 1px solid #ffb3c6; padding: 10px; border-radius: 12px; font-weight: bold; font-size: 0.85rem; cursor: pointer; flex: 1; color: #4a1525;'>🏴 İskoçya Rotaları</button>
+                <button class='route-btn' onclick='selectRoute(&apos;petra&apos;, this)' style='background: rgba(255,255,255,0.6); border: 1px solid #ffb3c6; padding: 10px; border-radius: 12px; font-weight: bold; font-size: 0.85rem; cursor: pointer; flex: 1; color: #4a1525;'>🇯🇴 Petra Antik Kenti</button>
+            </div>
+            <div class='game-container' id='gameContainer' style='display: none; flex-direction: column; gap: 15px; width: 100%;'>
+                <div>
+                    <div style='font-size: 0.9rem; font-weight: bold; margin-bottom: 6px; color: #4a1525; text-align: left;'>Alınacak Eşyalar</div>
+                    <div class='items-box' id='itemsBox'/>
+                </div>
+                <div>
+                    <div style='font-size: 0.9rem; font-weight: bold; margin-bottom: 6px; color: #4a1525; text-align: left;'>Senin Valizin</div>
+                    <div class='suitcase-area'>
+                        <div class='suitcase' id='suitcase'/>
+                    </div>
+                </div>
+            </div>
+            <!-- Valiz Başarı Penceresi -->
+            <div class='success-modal' id='successModal' style='display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px); justify-content: center; align-items: center; z-index: 100; padding: 20px;'>
+                <div style='background: rgba(255, 255, 255, 0.95); padding: 25px 20px; border-radius: 24px; max-width: 340px; width: 100%; text-align: center;'>
+                    <h2 style='color: #ff477e; font-size: 1.3rem; margin-bottom: 10px;'>🎉 Valiz Hazır!</h2>
+                    <p id='successMessage' style='font-size: 0.9rem; line-height: 1.5; color: #4a1525; margin-bottom: 15px; text-align: justify;'/>
+                    <button class='buton' onclick='closeModal()'>Başka Rota Seç</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================================
+           [YENİ EKLEME ALANI]: ODA 3 (SLOT 3) HTML KODLARINI BURAYA YAPIŞTIR
+           ========================================================================== -->
+        <div class='detayli-oda' id='oda-3-slot'>
+            <div class='monitor-container'>
+                <!-- EKG Ekranı -->
+                <div class='ekg-monitor'>
+                    <div class='grid-overlay'/>
+                    <!-- Sağ Üst Köşedeki Dijital Nabız Göstergesi -->
+                    <div class='bpm-counter'>
+                        <span class='bpm-label'>HR</span>
+                        <span class='bpm-number' id='bpm-value'>150</span>
+                    </div>
+                    <!-- Kalp Şekilli EKG Çizgisi -->
+                    <div class='ekg-line'/>
+                </div>
+
+                <!-- Başlık -->
+                <h1 class='heart-text'>SENİN DATLUUULUĞUNU GÖRÜNCE NABZIM BÖYLE ATIYOR</h1>
+
+                <!-- Kontrol Butonları -->
+                <div class='controls'>
+                    <button class='pulse-button neon-button' id='increase-bpm'>NABIZ: 150 <span class='heart-icon'>&#9829;</span></button>
+                    <button class='inject-button neon-button' id='inject-love'>MUTLULUK DOZU <span class='syringe-icon'>💉</span></button>
+                </div>
+
+                <!-- İnteraktif Mesaj Alanı -->
+                <div class='message-area hidden' id='dynamic-message'/>
+            </div>
+        </div>
+
+        <!-- ==========================================================================
+           [YENİ EKLEME ALANI]: ODA 4 (SLOT 4) HTML KODLARINI BURAYA YAPIŞTIR
+           ========================================================================== -->
+        <div class='detayli-oda' id='oda-4-slot'>
+            <div class='kingdom-container'>
+                <!-- Mektup Zarfı Bölümü -->
+                <div class='envelope-wrapper' id='envelope'>
+                    <div class='envelope'>
+                        <div class='wax-seal' id='seal-button'>
+                            <div class='seal-inner'>👑</div>
+                            <span class='seal-text'>MÜHRÜ KIR</span>
+                        </div>
+                    </div>
+                    <p class='instruction'>Görkemli Prensesin mührü ile mektup kabul edilsin... :)</p>
+                </div>
+
+                <!-- Sihirli Şekilde Açılacak Parşömen Mektup -->
+                <div class='scroll-letter hidden' id='letter'>
+                    <div class='parchment'>
+                        <div class='royal-header'>&#10024; KRALİYET FERMANI &#10024;</div>
+                        <h2 class='princess-title'>Güzeller Güzeli, Kalbimin Prensesine...</h2>
+                        
+                        <div class='letter-body'>
+                            <p>Yüce krallığımın en parlak yıldızı, pamuk şekerim...</p>
+                            <p>Bu aciz kulun, farkında olmadan o sarayları aydınlatan neşenizi gölgeleyecek bir hata eyledi. Sizi azıcık bile olsa üzdüğüm için krallığımdaki tüm kuşlar sustu, saray bahçesindeki güller boynunu büktü.</p>
+                            <p>Sana olan duygularımın büyüklüğü karşısında bu yaptığım affedilmez bir acemilik olsa da, yüce hoşgörünüze sığınarak bu tatlı özür fermanını huzurunuza sunuyorum.</p>
+                            <p>Lütfen bu pişman fermanı kabul buyurun ve o dünyalar tatlısı gülüşünüzü bu krallıktan mahrum etmeyin...</p>
+                        </div>
+
+                        <div class='royal-footer'>
+                            <p>Sonsuz Sadakatle,</p>
+                            <p class='signature'>Sizin Sadık Şövalyeniz &#9876;&#65039; :)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT MOTORU -->
+    <script type='text/javascript'>
+    //<![CDATA[
+        /* ==========================================================================
+           1. ANA SİSTEM VE GİRİŞ JS KODLARI (Burası Sabit)
+           ========================================================================== */
+        const AKILLI_SIFRE = "2629";
+        let bildirimZamanlayici, cakarInterval, kalpInterval;
+
+        function gisiKontrol() {
+            var sifreInput = document.getElementById('sifre').value;
+            if(sifreInput === AKILLI_SIFRE) {
+                document.getElementById('romantik-karsilama').innerHTML = 
+                    "Kilometreler ne derse desin, bizim gökyüzümüz de kalbimiz de bir sevgilim... 🤍<br/>Gizli odalara hoş geldin şefim! 👇";
+                document.getElementById('giris-ekrani').style.display = 'none';
+                document.getElementById('ana-salon').style.display = 'block';
+            } else {
+                alert('Bu şifre kalbimizden geçmedi sevgilim, tekrar dene! 💕');
+            }
+        }
+
+        function odaAc(odaId) {
+            document.getElementById('ana-salon').style.display = 'none';
+            document.getElementById('oda-sahnesi').style.display = 'block';
+            var odalar = document.getElementsByClassName('detayli-oda');
+            for (var i = 0; i < odalar.length; i++) { odalar[i].style.display = 'none'; }
+            
+            document.getElementById(odaId).style.display = 'block';
+
+            // Kraliyet Fermanı Odası Her Açıldığında Zarf Durumunu Sıfırla
+            if(odaId === 'oda-4-slot') {
+                const env = document.getElementById('envelope');
+                const lettr = document.getElementById('letter');
+                env.classList.remove('hidden');
+                env.style.opacity = '1';
+                env.style.transform = 'scale(1) translateY(0)';
+                lettr.classList.add('hidden');
+                lettr.classList.remove('show');
+            }
+        }
+
+        function anaSalonaDon() {
+            clearInterval(cakarInterval);
+            clearInterval(kalpInterval);
+            document.body.className = '';
+            document.getElementById('vaka-paneli').style.display = 'block';
+            document.getElementById('sonuc-ekrani').style.display = 'none';
+            document.getElementById('gameContainer').style.display = 'none';
+            document.getElementById('oda-sahnesi').style.display = 'none';
+            document.getElementById('ana-salon').style.display = 'block';
+        }
+
+        function sadeBildirimGoster(mesaj, renk) {
+            const bildirim = document.getElementById('bildirim');
+            bildirim.innerText = mesaj; bildirim.style.color = renk;
+            bildirim.className = 'tost-mesaj aktif';
+            clearTimeout(bildirimZamanlayici);
+            bildirimZamanlayici = setTimeout(() => { bildirim.className = 'tost-mesaj'; }, 3500);
+        }
+
+        /* ==========================================================================
+           2. MEVCUT ODALARIN JS KODLARI (Oda 1 ve Oda 2)
+           ========================================================================== */
+        /* Oda 1: Acil Servis */
+        function kodSec(kod) {
+            if (kod === 'yesil') { sadeBildirimGoster("Sistem Hatası: Teşhise itiraz ediliyor! Lütfen durumu 'Kritik' yapın! 💚", '#2d5a27'); } 
+            else if (kod === 'sari') { sadeBildirimGoster("Sistem Uyarısı: Durum ciddi! Lütfen Kırmızı Kod'a basın! 💛", '#6e4a1f'); } 
+            else if (kod === 'kirmizi') {
+                document.getElementById('bildirim').className = 'tost-mesaj';
+                document.getElementById('vaka-paneli').style.display = 'none';
+                document.getElementById('sonuc-ekrani').style.display = 'block';
+                let sira = true;
+                cakarInterval = setInterval(() => { document.body.className = sira ? 'cakar-mavi' : 'cakar-kirmizi'; sira = !sira; }, 600);
+                kalpInterval = setInterval(kalpOlustur, 250);
+            }
+        }
+        function kalpOlustur() {
+            const kalp = document.createElement('div'); kalp.classList.add('kalp');
+            const emojiler = ['❤️', '💖', '🌸', '✨']; kalp.innerText = emojiler[Math.floor(Math.random() * emojiler.length)];
+            kalp.style.left = (Math.random() * 100) + 'vw'; kalp.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+            document.body.appendChild(kalp); setTimeout(() => { kalp.remove(); }, 4000);
+        }
+
+        /* Oda 2: Rotalar */
+        const routesData = {
+            scotland: { items: [{ id: 's1', text: '🧥 Kalın Yağmurluk' }, { id: 's2', text: '🥾 Yürüyüş Botu' }, { id: 's3', text: '📷 Fotoğraf Makinesi' }, { id: 's4', text: '🗺️ Highland Haritası' }], message: "İskoçya'nın sisli kaleleri, yeşil yaylaları bizi bekliyor. Yağmurlukları giyip el ele o tarihi sokakları adımlayacağımız günlerin valizi hazır sevgilim..." },
+            petra: { items: [{ id: 'p1', text: '🕶️ Güneş Gözlüğü' }, { id: 'p2', text: '⛺ Kamp Çadırı' }, { id: 'p3', text: '💧 Su Matarası' }, { id: 'p4', text: '👟 Rahat Ayakkabı' }], message: "Güneşin kızıl kayalara vurduğu o mistik Petra kanyonunda, Hazine binasının önünde büyülenmeye hazır mısın? Çölün o sonsuz masalında yan yana yürüyeceğimiz o seyahatin valizi hazır!" }
+        };
+        let currentRoute = '';
+        function selectRoute(routeKey, btnElement) {
+            currentRoute = routeKey;
+            document.querySelectorAll('.route-btn').forEach(b => { b.style.background = 'rgba(255,255,255,0.6)'; b.style.color = '#4a1525'; });
+            btnElement.style.background = '#ff477e'; btnElement.style.color = '#fff';
+            const itemsBox = document.getElementById('itemsBox'); const suitcase = document.getElementById('suitcase');
+            itemsBox.innerHTML = ''; suitcase.innerHTML = ''; suitcase.classList.remove('has-items');
+            document.getElementById('gameContainer').style.display = 'flex';
+            routesData[routeKey].items.forEach(item => {
+                const itemDiv = document.createElement('div'); itemDiv.className = 'item'; itemDiv.id = item.id; itemDiv.innerText = item.text;
+                itemDiv.onclick = () => { if (itemDiv.parentElement.id === 'itemsBox') { suitcase.appendChild(itemDiv); } else { itemsBox.appendChild(itemDiv); } checkGameStatus(); };
+                itemsBox.appendChild(itemDiv);
+            });
+        }
+        function checkGameStatus() {
+            const suitcase = document.getElementById('suitcase'); const itemsBox = document.getElementById('itemsBox');
+            if (suitcase.children.length > 0) { suitcase.classList.add('has-items'); } else { suitcase.classList.remove('has-items'); }
+            if (itemsBox.children.length === 0 && suitcase.children.length > 0) {
+                setTimeout(() => { document.getElementById('successMessage').innerText = routesData[currentRoute].message; document.getElementById('successModal').style.display = 'flex'; }, 400);
+            }
+        }
+        function closeModal() { document.getElementById('successModal').style.display = 'none'; document.getElementById('gameContainer').style.display = 'none'; document.querySelectorAll('.route-btn').forEach(b => { b.style.background = 'rgba(255,255,255,0.6)'; b.style.color = '#4a1525'; }); }
+
+        /* ==========================================================================
+           [YENİ EKLEME ALANI]: GELECEK ODALARIN JAVASCRIPT KODLARI
+           ========================================================================== */
+        /* Oda 4: Kraliyet Fermanı Motoru */
+        const sealButton = document.getElementById('seal-button');
+        const envBox = document.getElementById('envelope');
+        const letBox = document.getElementById('letter');
+
+        sealButton.addEventListener('click', () => {
+            sealButton.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                envBox.style.opacity = '0';
+                envBox.style.transform = 'scale(0.8) translateY(-30px)';
+                
+                setTimeout(() => {
+                    envBox.classList.add('hidden');
+                    letBox.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        letBox.classList.add('show');
+                    }, 50);
+                    
+                }, 600);
+            }, 200);
+        });
+
+        const bpmValue = document.getElementById('bpm-value');
+        const increaseBpmBtn = document.getElementById('increase-bpm');
+        const injectLoveBtn = document.getElementById('inject-love');
+        const dynamicMsg = document.getElementById('dynamic-message');
+        let currentBpm = 150;
+
+        increaseBpmBtn.addEventListener('click', () => {
+            currentBpm = Math.min(220, currentBpm + 8);
+            bpmValue.innerText = currentBpm;
+            bpmValue.style.color = '#ff0055'; 
+            setTimeout(() => { bpmValue.style.color = '#00ffff'; }, 200);
+        });
+
+        injectLoveBtn.addEventListener('click', () => {
+            const msgs = [
+                "Nabzım seni her düşündüğümde 1000'e çıkıyor... ❤️",
+                "Bu doz kalbime iyi geldi, daha çok sevdim! 🥰",
+                "Seni görünce sistemim tamamen sana adanıyor... ✨",
+                "Aşkınla ritmim bozuldu, ama çok güzel bozuldu! 💫",
+                "Senin varlığın en güzel ilaç sevgilim. 🌸"
+            ];
+            dynamicMsg.innerText = msgs[Math.floor(Math.random() * msgs.length)];
+            dynamicMsg.classList.remove('hidden');
+            setTimeout(() => { dynamicMsg.classList.add('hidden'); }, 3000);
+        });
+
+    //]]>
+    </script>
+</body>
+</html>
